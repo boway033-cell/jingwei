@@ -1,0 +1,75 @@
+import type { LearningPath } from "../types";
+
+export const learningPaths: LearningPath[] = [
+  {
+    slug: "classics",
+    title: "三条古典线索",
+    audience: "刚开始读理论的人",
+    summary: "先把马克思、涂尔干和韦伯读成三个不同的问题，再看后来的功能论与冲突论分别接过了谁。齐美尔作为经常被漏掉的第四位，用来看互动的形式。",
+    steps: [
+      { label: "生产与阶级", note: "马克思问谁占有剩余、观念如何参加统治。", ref: { kind: "thinker", slug: "marx" } },
+      { label: "社会事实", note: "涂尔干要求用社会解释社会，整合和失范是他的尺度。", ref: { kind: "thinker", slug: "durkheim" } },
+      { label: "理解与理性化", note: "韦伯把意义、类型和历史比较放在一起。", ref: { kind: "thinker", slug: "weber" } },
+      { label: "形式社会学", note: "齐美尔从二人组、陌生人和货币看社会如何可能。", ref: { kind: "thinker", slug: "simmel" } },
+      { label: "功能论接过整合", note: "帕森斯和默顿把涂尔干的问题做成系统，也因此暴露宏大理论的限度。", ref: { kind: "theory", slug: "functionalism" } },
+      { label: "冲突论接过支配", note: "秩序被看成暂时稳住的权力，而不是共识的完成。", ref: { kind: "theory", slug: "conflict" } },
+    ],
+  },
+  {
+    slug: "design",
+    title: "先把方法配上问题",
+    audience: "准备开题或写研究设计的人",
+    summary: "方法不是先进程度的排名。先写清要解释的差异，再决定需要分布、意义、情境还是历史序列。",
+    steps: [
+      { label: "划定个案", note: "边界不清楚，后面的访谈和统计都会飘。", ref: { kind: "method", slug: "case-study" } },
+      { label: "如果要分布", note: "问卷适合比例、比较和预先说清的关系。", ref: { kind: "method", slug: "survey" } },
+      { label: "如果要意义", note: "深度访谈追问人如何命名自己的经历。", ref: { kind: "method", slug: "interview" } },
+      { label: "如果要生活形式", note: "民族志和参与观察看那些人们觉得不必说的配合。", ref: { kind: "method", slug: "ethnography" } },
+      { label: "如果要历史道路", note: "少数厚案例的比较，靠过程而不是靠假装大样本。", ref: { kind: "method", slug: "comparative-historical" } },
+      { label: "如果两边都要", note: "混合方法的关键是写明它们在哪一个判断上相遇。", ref: { kind: "method", slug: "mixed-methods" } },
+    ],
+  },
+  {
+    slug: "inequality",
+    title: "不平等如何被做成自然",
+    audience: "关心阶级、性别、种族和帝国的人",
+    summary: "从剥削走到符号暴力，再看单轴分析为什么会漏掉交叉位置，以及知识如何参加殖民。",
+    steps: [
+      { label: "剥削不只是贫困", note: "马克思把阶级放回生产关系。", ref: { kind: "thinker", slug: "marx" } },
+      { label: "肤色界线", note: "杜波依斯拒绝把种族写成地方性的偏见。", ref: { kind: "thinker", slug: "dubois" } },
+      { label: "同意如何被组织", note: "葛兰西的霸权解释统治为何显得像常识。", ref: { kind: "thinker", slug: "gramsci" } },
+      { label: "品味与学校", note: "布迪厄说明继承如何被认成才华。", ref: { kind: "theory", slug: "practice" } },
+      { label: "性别不是附加变量", note: "女性主义追问工作、知识和家庭的默认主体。", ref: { kind: "theory", slug: "feminism" } },
+      { label: "交叉位置", note: "柯林斯和交叉性拒绝把压迫拆成先后相加。", ref: { kind: "theory", slug: "intersectionality" } },
+      { label: "知识中的帝国", note: "萨义德表明对象本身可以被话语生产出来。", ref: { kind: "theory", slug: "postcolonial" } },
+    ],
+  },
+  {
+    slug: "modernity",
+    title: "理性化之后的权力与不确定",
+    audience: "读完古典、开始接触当代理论的人",
+    summary: "韦伯写下可计算性的铁笼。后来的作者分别从规训、交往、结构化、风险和液态关系继续问：现代秩序把什么样的人当成正常。",
+    steps: [
+      { label: "理性化", note: "韦伯的科层、法理支配和意义流失。", ref: { kind: "thinker", slug: "weber" } },
+      { label: "规训与生命权力", note: "福柯把权力写成生产主体的技术。", ref: { kind: "thinker", slug: "foucault" } },
+      { label: "交往能否提供标准", note: "哈贝马斯不肯只剩下权力诊断。", ref: { kind: "thinker", slug: "habermas" } },
+      { label: "结构二重性", note: "吉登斯把规则和资源放回行动。", ref: { kind: "theory", slug: "structuration" } },
+      { label: "风险与个体化", note: "贝克写现代化自己制造的危险。", ref: { kind: "theory", slug: "risk-society" } },
+      { label: "道德距离与液态", note: "鲍曼从大屠杀问到后来的短期关系。", ref: { kind: "thinker", slug: "bauman" } },
+    ],
+  },
+  {
+    slug: "micro",
+    title: "微观秩序如何被当场做成",
+    audience: "对互动、谈话和情境感兴趣的人",
+    summary: "自我来自交往，场面靠面子维持，而常人方法论坚持秩序是成员此刻完成的。观察和话语分析是这一路最自然的方法邻居。",
+    steps: [
+      { label: "自我是社会的", note: "米德的主我、客我和普遍化他人。", ref: { kind: "thinker", slug: "mead" } },
+      { label: "意义来自互动", note: "符号互动论的三条前提和情境定义。", ref: { kind: "theory", slug: "symbolic-interaction" } },
+      { label: "面子与框架", note: "戈夫曼写前台、污名和全控机构。", ref: { kind: "thinker", slug: "goffman" } },
+      { label: "成员的方法", note: "加芬克尔不把规范内化当成充分解释。", ref: { kind: "theory", slug: "ethnomethodology" } },
+      { label: "在场", note: "参与观察记录角色、时序和被挡住的视线。", ref: { kind: "method", slug: "participant-observation" } },
+      { label: "说法如何做事", note: "话语分析要先声明自己用的是哪一种传统。", ref: { kind: "method", slug: "discourse-analysis" } },
+    ],
+  },
+];
