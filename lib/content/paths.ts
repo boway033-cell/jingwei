@@ -72,4 +72,21 @@ export const learningPaths: LearningPath[] = [
       { label: "说法如何做事", note: "话语分析要先声明自己用的是哪一种传统。", ref: { kind: "method", slug: "discourse-analysis" } },
     ],
   },
+  {
+    slug: "chinese-sociology",
+    title: "中国社会学的一条问题线",
+    audience: "想从中国社会研究进入学科史的人",
+    summary:
+      "这条线不把中国社会学写成西方理论的应用题。它从社区研究和社会调查的分工读起，经过家族、宗教和法律如何进入社会结构，再看到改革以后的阶层、关系和个体化。费孝通在这条线的中段，前后都有不能互相代替的作者。",
+    steps: [
+      { label: "社区研究的纲领", note: "吴文藻把功能论收成可以分头做的实地研究，而不是一套口号。", ref: { kind: "thinker", slug: "wu-wenzao" } },
+      { label: "先把一县写清楚", note: "李景汉的定县调查代表另一路：以县为单位的系统社会调查。", ref: { kind: "thinker", slug: "li-jinghan" } },
+      { label: "从一个村子到类型", note: "费孝通把社区研究做成可以重访的经济类型，差序格局是其中的理想型。", ref: { kind: "thinker", slug: "fei" } },
+      { label: "宗族不是凝固的团体", note: "林耀华用义序和金翼写出家族过程，平衡只是临时达成的。", ref: { kind: "thinker", slug: "lin-yaohua" } },
+      { label: "法律维护何种秩序", note: "瞿同祖把家族主义和等级写进法律史，也因此留下长时段判断的限度。", ref: { kind: "thinker", slug: "qu-tongzu" } },
+      { label: "改革后的阶层地图", note: "陆学艺用组织、经济、文化三种资源重画职业阶层，地图本身要接受复查。", ref: { kind: "thinker", slug: "lu-xueyi" } },
+      { label: "关系传递的是影响", note: "边燕杰在单位分配的求职里把强关系从信息问题里分开。", ref: { kind: "thinker", slug: "bian-yanjie" } },
+      { label: "个体如何被放出来", note: "阎云翔写下岬村的私人生活，说明个体化不等于个人主义。", ref: { kind: "thinker", slug: "yan-yunxiang" } },
+    ],
+  },
 ];
