@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getSeed } from "@/lib/content";
 import { entryPath, KIND_LABEL } from "@/lib/kinds";
 import type { Entry, Kind, LinkRef, Reading } from "@/lib/types";
-import { entryTitle } from "@/lib/types";
+import { entryTitle, readingHref } from "@/lib/types";
 import { useCorpus } from "@/components/corpus-provider";
 
 export function Prose({ text }: { text: string }) {
@@ -57,15 +57,32 @@ export function ReadingList({ items }: { items: Reading[] }) {
   if (!items.length) return null;
   return (
     <ul className="space-y-3">
-      {items.map((item) => (
-        <li key={`${item.title}-${item.year ?? ""}`} className="border-l border-border pl-3">
-          <p className="font-serif text-lg leading-snug">《{item.title.replace(/^《|》$/g, "")}》</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {[item.author, item.year].filter(Boolean).join(" · ")}
-            {item.note ? ` · ${item.note}` : ""}
-          </p>
-        </li>
-      ))}
+      {items.map((item) => {
+        const title = `《${item.title.replace(/^《|》$/g, "")}》`;
+        const href = readingHref(item.url);
+        return (
+          <li key={`${item.title}-${item.year ?? ""}-${href ?? ""}`} className="border-l border-border pl-3">
+            {href ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-serif text-lg leading-snug text-cinnabar underline decoration-cinnabar/40 underline-offset-4 hover:decoration-cinnabar focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                {title}
+                <span className="ml-2 font-sans text-sm tracking-wide">阅读原文</span>
+                <span className="sr-only">（在新标签页打开）</span>
+              </a>
+            ) : (
+              <p className="font-serif text-lg leading-snug">{title}</p>
+            )}
+            <p className="mt-1 text-sm text-muted-foreground">
+              {[item.author, item.year].filter(Boolean).join(" · ")}
+              {item.note ? ` · ${item.note}` : ""}
+            </p>
+          </li>
+        );
+      })}
     </ul>
   );
 }

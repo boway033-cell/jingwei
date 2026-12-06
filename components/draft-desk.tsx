@@ -182,7 +182,9 @@ export function DraftDesk({
           ) : null}
           {jsonText ? (
             <div>
-              <p className="mb-2 text-xs tracking-wide text-muted-foreground">结构化稿件，可直接改</p>
+              <p className="mb-2 text-xs tracking-wide text-muted-foreground">
+                结构化稿件，可直接改。著作和延伸阅读可以加 url，只接受 https 链接；留空则只显示书目。
+              </p>
               <Textarea value={jsonText} onChange={(event) => setJsonText(event.target.value)} className="min-h-40 font-mono text-xs" />
               <Button variant="secondary" className="mt-2" onClick={recheck}>
                 按此 JSON 重新校验
