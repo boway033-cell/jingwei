@@ -1,5 +1,12 @@
 import { z } from "zod";
-import type { Entry, Kind } from "./types";
+import { readingHref, type Entry, type Kind } from "./types";
+
+const optionalHttpsUrl = z.preprocess((value) => {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== "string") return value;
+  const trimmed = value.trim();
+  return trimmed.length === 0 ? undefined : trimmed;
+}, z.string().refine((value) => readingHref(value) !== null, "链接必须是 https 地址").optional());
 
 const readingSchema = z.object({
   title: z.string().trim().min(1),
@@ -9,6 +16,7 @@ const readingSchema = z.object({
     .optional()
     .transform((value) => (value === undefined ? undefined : String(value).trim())),
   note: z.string().trim().optional(),
+  url: optionalHttpsUrl,
 });
 
 const linkSchema = z.object({
