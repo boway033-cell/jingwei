@@ -6,7 +6,7 @@ import { theories } from "./theories";
 import { thinkersA } from "./thinkers-a";
 import { thinkersB } from "./thinkers-b";
 
-export const SEED_VERSION = "2026.1";
+export const SEED_VERSION = "2026.2";
 
 export const thinkers = [...thinkersA, ...thinkersB];
 
