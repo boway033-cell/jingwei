@@ -5,10 +5,11 @@ import { methods } from "./methods";
 import { theories } from "./theories";
 import { thinkersA } from "./thinkers-a";
 import { thinkersB } from "./thinkers-b";
+import { thinkersCn } from "./thinkers-cn";
 
-export const SEED_VERSION = "2026.2";
+export const SEED_VERSION = "2026.3";
 
-export const thinkers = [...thinkersA, ...thinkersB];
+export const thinkers = [...thinkersA, ...thinkersB, ...thinkersCn];
 
 export const seedEntries: Entry[] = [...methods, ...thinkers, ...theories];
 
