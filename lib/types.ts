@@ -10,6 +10,24 @@ export interface Reading {
   author?: string;
   year?: string;
   note?: string;
+  /** 仅 https。没有稳定地址时省略，界面只保留书目，不做成链接。 */
+  url?: string;
+}
+
+const HTTPS_PREFIX = /^https:\/\//i;
+
+/** 只有 https 地址才返回可用链接，其余情况保持书目文本。 */
+export function readingHref(url: string | undefined | null): string | null {
+  if (typeof url !== "string") return null;
+  const trimmed = url.trim();
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed) || !HTTPS_PREFIX.test(trimmed)) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:" || parsed.hostname.length === 0) return null;
+    return parsed.href;
+  } catch {
+    return null;
+  }
 }
 
 interface EntryBase {
