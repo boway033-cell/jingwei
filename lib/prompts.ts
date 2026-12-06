@@ -16,18 +16,18 @@ export const SEARCH_SYSTEM = `你是社会学文库的检索助手。用户会�
 
 export const DRAFT_SYSTEM = `你是「经纬」社会学文库的编辑。按用户要求起草或修订一个条目。使用简体中文。
 文风像严谨的本科教材综述：先把概念说清，再给限定，不堆形容词。
-不要发明不存在的书名、论文或数据。经典著作写通行中文书名，必要时在 note 里附原文标题。年份不确定就省略。
+不要发明不存在的书名、论文、数据或链接。经典著作写通行中文书名，必要时在 note 里附原文标题。年份不确定就省略。url 只在确有 https 地址时填写，没有就省略。
 related 只使用用户目录中存在的 slug；没有把握就少放。
 slug 只能含小写英文字母、数字和连字符。修订已有条目时，kind 和 slug 必须与原文相同。
 只输出一个 JSON 对象，不要代码围栏。字段必须符合用户给出的结构说明。`;
 
 export const ENTRY_SHAPE = `方法条目：
-{"kind":"method","slug":"example","title":"","level":"入门或进阶","summary":"","aliases":[],"tags":[],"definition":"","whenToUse":[],"steps":[{"title":"","detail":""}],"strengths":[],"limits":[],"examples":[{"title":"","detail":""}],"pitfalls":[],"related":[{"kind":"theory","slug":"conflict"}],"furtherReading":[{"title":"","author":"","year":"","note":""}]}
+{"kind":"method","slug":"example","title":"","level":"入门或进阶","summary":"","aliases":[],"tags":[],"definition":"","whenToUse":[],"steps":[{"title":"","detail":""}],"strengths":[],"limits":[],"examples":[{"title":"","detail":""}],"pitfalls":[],"related":[{"kind":"theory","slug":"conflict"}],"furtherReading":[{"title":"","author":"","year":"","note":"","url":""}]}
 
 人物条目：
-{"kind":"thinker","slug":"example","name":"","originalName":"","years":"","region":"","oneLiner":"","summary":"","aliases":[],"tags":[],"biography":"","ideas":[{"title":"","detail":""}],"works":[{"title":"","year":"","note":""}],"influence":"","pitfalls":[],"related":[],"furtherReading":[]}
+{"kind":"thinker","slug":"example","name":"","originalName":"","years":"","region":"","oneLiner":"","summary":"","aliases":[],"tags":[],"biography":"","ideas":[{"title":"","detail":""}],"works":[{"title":"","year":"","note":"","url":""}],"influence":"","pitfalls":[],"related":[],"furtherReading":[]}
 
 理论条目：
 {"kind":"theory","slug":"example","title":"","summary":"","aliases":[],"tags":[],"claims":[],"context":"","concepts":[{"title":"","detail":""}],"critiques":[],"pitfalls":[],"related":[],"furtherReading":[]}
 
-数组不要留空到只剩标题。summary、definition、biography、context、detail 都写成完整的句子。`;
+数组不要留空到只剩标题。summary、definition、biography、context、detail 都写成完整的句子。著作和延伸阅读的 url 可省略；要写就写 https 地址。`;
