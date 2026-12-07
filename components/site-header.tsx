@@ -6,6 +6,12 @@ import { Search, Settings } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
+// h-9 is 2.25rem including the 1px border. text-sm/text-base set a line-height
+// that matches the CJK font box, and the input clips overflow, so the bottoms
+// of Chinese glyphs get shaved. Fill the content box instead; the extra
+// half-leading keeps the text vertically centered without growing the field.
+const headerSearchInputClass = "h-9 bg-card py-0 pl-8 leading-[calc(var(--spacing)*9-2px)]";
+
 const NAV = [
   { href: "/", label: "概论" },
   { href: "/methods", label: "方法" },
@@ -45,7 +51,7 @@ export function SiteHeader() {
                 name="q"
                 aria-label="检索文库"
                 placeholder="检索概念、人名或方法"
-                className="h-9 bg-card pl-8"
+                className={headerSearchInputClass}
               />
             </div>
           </form>
@@ -63,7 +69,7 @@ export function SiteHeader() {
         <form action="/search" className="pb-3 md:hidden">
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
-            <Input name="q" aria-label="检索文库" placeholder="检索概念、人名或方法" className="h-9 bg-card pl-8" />
+            <Input name="q" aria-label="检索文库" placeholder="检索概念、人名或方法" className={headerSearchInputClass} />
           </div>
         </form>
         <nav className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto pb-2 text-sm">
