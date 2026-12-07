@@ -8,9 +8,10 @@
  * 古典：第1章早期传统（马克思、涂尔干、韦伯、齐美尔），加上第6章符号互动论的历史源头米德，
  * 以及第2章历史概要里的杜波依斯。二人是后来流派的源头，不放进流派正文。
  * 葛兰西在第4章「西方新马克思主义」，属于现代的主要流派，不归古典。
- * 现代：第3章到第11章。哈贝马斯在批判理论与现代性两章都站在现代一边，批评后现代。
+ * 现代：第3章到第11章。第5章系统理论的卢曼归现代，不归后现代。
+ * 哈贝马斯在批判理论与现代性两章都站在现代一边，批评后现代。
  * 鲍曼后来改用液态现代性，不归后现代。
- * 后现代：第13章后结构与后现代社会理论这一路（福柯、巴特勒、萨义德）。
+ * 后现代：第13章后结构与后现代社会理论（福柯、巴特勒、萨义德、鲍德里亚、利奥塔）。
  */
 
 export const THINKER_GROUPS = [
@@ -22,9 +23,11 @@ export const THINKER_GROUPS = [
       "wu-wenzao",
       "pan-guangdan",
       "sun-benwen",
+      "tao-menghe",
       "chen-da",
       "li-jinghan",
       "fei",
+      "yang-maochun",
       "lin-yaohua",
       "yang-qingkun",
       "qu-tongzu",
@@ -33,6 +36,7 @@ export const THINKER_GROUPS = [
       "su-guoxun",
       "jin-yaoji",
       "bian-yanjie",
+      "zhai-xuewei",
       "zhou-xueguang",
       "zhao-dingxin",
       "sun-liping",
@@ -51,13 +55,14 @@ export const THINKER_GROUPS = [
   {
     id: "modern",
     label: "现代",
-    lede: "结构功能论、冲突论、互动与常人方法，再到实践、结构化和现代性。哈贝马斯批评后现代，仍在这里。葛兰西在新马克思主义一章，不放进古典。",
+    lede: "结构功能论、系统理论、冲突论、互动与常人方法，再到实践、结构化和现代性。卢曼归在现代。哈贝马斯批评后现代，仍在这里。葛兰西在新马克思主义一章，不放进古典。",
     slugs: [
       "parsons",
       "merton",
       "mills",
       "gramsci",
       "wallerstein",
+      "luhmann",
       "goffman",
       "garfinkel",
       "collins",
@@ -71,8 +76,8 @@ export const THINKER_GROUPS = [
   {
     id: "postmodern",
     label: "后现代",
-    lede: "后结构与话语这一路：福柯、巴特勒、萨义德。",
-    slugs: ["foucault", "butler", "said"],
+    lede: "后结构与后现代社会理论：福柯、巴特勒、萨义德、鲍德里亚、利奥塔。",
+    slugs: ["foucault", "butler", "said", "baudrillard", "lyotard"],
   },
 ] as const;
 
