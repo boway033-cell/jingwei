@@ -3,6 +3,7 @@ import { entryKey } from "../types";
 import { learningPaths } from "./paths";
 import { methods } from "./methods";
 import { theories } from "./theories";
+import { assertThinkerGroups } from "./thinker-groups";
 import { thinkersA } from "./thinkers-a";
 import { thinkersB } from "./thinkers-b";
 import { thinkersCn } from "./thinkers-cn";
@@ -55,6 +56,8 @@ export function assertCorpus(): void {
       if (!keys.has(key)) throw new Error(`路径 ${path.slug} 指向不存在的 ${key}`);
     }
   }
+
+  assertThinkerGroups(thinkers.map((entry) => entry.slug));
 }
 
 assertCorpus();

@@ -1,3 +1,4 @@
+import { groupForThinker } from "./content/thinker-groups";
 import { entryTitle, type Entry } from "./types";
 
 export function entryPlain(entry: Entry): string {
@@ -24,6 +25,7 @@ export function entryPlain(entry: Entry): string {
       entry.originalName,
       entry.years,
       entry.region,
+      groupForThinker(entry.slug)?.label ?? "",
       entry.oneLiner,
       entry.biography,
       entry.influence,
@@ -51,7 +53,9 @@ export function entryContext(entry: Entry, limit = 1400): string {
 }
 
 export function catalogLine(entry: Entry): string {
-  return `${entry.kind}\t${entry.slug}\t${entryTitle(entry)}\t${entry.summary}`;
+  const group = entry.kind === "thinker" ? groupForThinker(entry.slug)?.label : undefined;
+  const title = group ? `${entryTitle(entry)}（${group}）` : entryTitle(entry);
+  return `${entry.kind}\t${entry.slug}\t${title}\t${entry.summary}`;
 }
 
 export function snippetAround(text: string, query: string): string {

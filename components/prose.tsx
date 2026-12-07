@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { getSeed } from "@/lib/content";
+import { groupForThinker } from "@/lib/content/thinker-groups";
 import { entryPath, KIND_LABEL } from "@/lib/kinds";
 import type { Entry, Kind, LinkRef, Reading } from "@/lib/types";
 import { entryTitle, readingHref } from "@/lib/types";
@@ -111,9 +112,11 @@ export function RelatedList({ links }: { links: LinkRef[] }) {
 
 export function EntryFacts({ entry }: { entry: Entry }) {
   if (entry.kind === "thinker") {
+    const group = groupForThinker(entry.slug);
     return (
       <p className="text-sm text-muted-foreground">
         {entry.originalName} · {entry.years} · {entry.region}
+        {group ? ` · ${group.label}` : ""}
       </p>
     );
   }

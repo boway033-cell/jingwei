@@ -7,6 +7,7 @@ import { DraftDesk } from "@/components/draft-desk";
 import { BulletList, EntryFacts, KindChip, Prose, ReadingList, RelatedList, SectionBlock } from "@/components/prose";
 import { entryPath, KIND_LABEL, KIND_PATH } from "@/lib/kinds";
 import { getSeed } from "@/lib/content";
+import { groupForThinker, thinkerGroupPath } from "@/lib/content/thinker-groups";
 import type { Entry, Kind } from "@/lib/types";
 import { entryTitle } from "@/lib/types";
 
@@ -39,6 +40,7 @@ function EntryArticle({ entry, showLocal }: { entry: Entry; showLocal: boolean }
   const corpus = useCorpus();
   const seed = getSeed(entry.kind, entry.slug);
   const title = entryTitle(entry);
+  const group = entry.kind === "thinker" ? groupForThinker(entry.slug) : undefined;
 
   return (
     <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
@@ -47,6 +49,16 @@ function EntryArticle({ entry, showLocal }: { entry: Entry; showLocal: boolean }
           <Link href={KIND_PATH[entry.kind]} className="hover:text-cinnabar">
             {KIND_LABEL[entry.kind]}
           </Link>
+          {group ? (
+            <>
+              <span className="px-1.5" aria-hidden="true">
+                /
+              </span>
+              <Link href={thinkerGroupPath(group.id)} className="hover:text-cinnabar">
+                {group.label}
+              </Link>
+            </>
+          ) : null}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <KindChip kind={entry.kind} />

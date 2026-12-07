@@ -10,6 +10,7 @@ import { useCorpus } from "@/components/corpus-provider";
 import { KindChip } from "@/components/prose";
 import { useAiStatus } from "@/components/use-ai";
 import { completeChat, corpusStamp, cosine, embedBatch, extractJson } from "@/lib/ai";
+import { groupForThinker, thinkerGroupPath } from "@/lib/content/thinker-groups";
 import { entryPath, KIND_LABEL } from "@/lib/kinds";
 import { SEARCH_SYSTEM } from "@/lib/prompts";
 import { searchEntries } from "@/lib/search";
@@ -163,17 +164,25 @@ export function SearchScreen() {
               <p className="mt-4 text-muted-foreground">没有直接匹配。试试别名，例如「惯习」「杜尔凯姆」「俗民方法论」，或把问题交给模型重组。</p>
             ) : (
               <ul className="mt-4 divide-y divide-border border-y border-border">
-                {hits.slice(0, 30).map((hit) => (
-                  <li key={entryKey(hit.entry.kind, hit.entry.slug)} className="py-4">
-                    <Link href={entryPath(hit.entry.kind, hit.entry.slug)} className="font-serif text-2xl hover:text-cinnabar">
-                      {entryTitle(hit.entry)}
-                    </Link>
-                    <div className="mt-2">
-                      <KindChip kind={hit.entry.kind} />
-                    </div>
-                    <p className="mt-2 text-sm leading-7 text-muted-foreground">{hit.snippet}</p>
-                  </li>
-                ))}
+                {hits.slice(0, 30).map((hit) => {
+                  const group = hit.entry.kind === "thinker" ? groupForThinker(hit.entry.slug) : undefined;
+                  return (
+                    <li key={entryKey(hit.entry.kind, hit.entry.slug)} className="py-4">
+                      <Link href={entryPath(hit.entry.kind, hit.entry.slug)} className="font-serif text-2xl hover:text-cinnabar">
+                        {entryTitle(hit.entry)}
+                      </Link>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <KindChip kind={hit.entry.kind} />
+                        {group ? (
+                          <Link href={thinkerGroupPath(group.id)} className="text-xs text-muted-foreground hover:text-cinnabar">
+                            {group.label}
+                          </Link>
+                        ) : null}
+                      </div>
+                      <p className="mt-2 text-sm leading-7 text-muted-foreground">{hit.snippet}</p>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </section>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { featuredRefs, learningPaths, methods, theories, thinkers } from "@/lib/content";
 import { getSeed } from "@/lib/content";
+import { groupForThinker } from "@/lib/content/thinker-groups";
 import { entryPath, KIND_LABEL } from "@/lib/kinds";
 import { entryTitle } from "@/lib/types";
 import { LocalRevisionNote } from "@/components/local-revision-note";
@@ -18,7 +19,7 @@ const doors = [
     index: "贰",
     title: "人物",
     count: `${thinkers.length} 人`,
-    text: "古典三大家、互动与功能、布迪厄到费孝通。写观点和误读，不写名人年表。",
+    text: "按中国、古典、现代、后现代四组查阅。写观点和误读，不写名人年表。",
   },
   {
     href: "/theories",
@@ -81,13 +82,19 @@ export default function HomePage() {
       <section className="mt-14">
         <h2 className="font-serif text-3xl">可以从这里读起</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {featured.map((entry) => (
-            <Link key={`${entry.kind}:${entry.slug}`} href={entryPath(entry.kind, entry.slug)} className="border border-border bg-card p-5">
-              <span className="text-xs tracking-wide text-muted-foreground">{KIND_LABEL[entry.kind]}</span>
-              <span className="mt-2 block font-serif text-2xl">{entryTitle(entry)}</span>
-              <span className="mt-3 block text-sm leading-7 text-muted-foreground">{entry.summary}</span>
-            </Link>
-          ))}
+          {featured.map((entry) => {
+            const group = entry.kind === "thinker" ? groupForThinker(entry.slug) : undefined;
+            return (
+              <Link key={`${entry.kind}:${entry.slug}`} href={entryPath(entry.kind, entry.slug)} className="border border-border bg-card p-5">
+                <span className="text-xs tracking-wide text-muted-foreground">
+                  {KIND_LABEL[entry.kind]}
+                  {group ? ` · ${group.label}` : ""}
+                </span>
+                <span className="mt-2 block font-serif text-2xl">{entryTitle(entry)}</span>
+                <span className="mt-3 block text-sm leading-7 text-muted-foreground">{entry.summary}</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
